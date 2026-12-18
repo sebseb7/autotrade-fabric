@@ -76,6 +76,7 @@ final class AutoTradeClientTick {
 
 		if (!Configs.Generic.ENABLED.getBooleanValue()) {
 			state.clearMerchantQuickMoveDefer();
+			containerFlow.resetContainerFlags();
 			return;
 		}
 
@@ -89,7 +90,7 @@ final class AutoTradeClientTick {
 
 		containerFlow.processOpenContainers(mc, mc.player.getInventory());
 
-		if (traderInteractor.findAndInteract(mc)) return;
+		if (!containerFlow.isAwaitingOrInContainer() && traderInteractor.findAndInteract(mc)) return;
 
 		containerFlow.handleContainerProximity(mc);
 	}

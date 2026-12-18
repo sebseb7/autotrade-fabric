@@ -14,6 +14,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 final class AutoTradeContainerFlow {
+    /** Max ticks to wait for a container screen to open before abandoning a pending open. */
+    private static final int CONTAINER_OPEN_TIMEOUT_TICKS = 20;
+    /** Brief grace window after useItemOn so an adjacent villager does not steal the opening screen. */
+    private static final int CONTAINER_OPEN_GRACE_TICKS = 5;
+
     private final AutoTradeTickState state;
 
     AutoTradeContainerFlow(AutoTradeTickState state) {
@@ -22,25 +27,45 @@ final class AutoTradeContainerFlow {
 
     void processOpenContainers(Minecraft mc, Inventory plInv) {
         if (!state.inputOpened && !state.outputOpened) {
+            state.containerOpenWaitTicks = 0;
             return;
         }
         if (GuiUtils.getCurrentScreen() instanceof ShulkerBoxScreen sbs) {
+            state.containerOpenWaitTicks = 0;
             processContainerIo(sbs, sbs.getMenu(), plInv);
         } else if (GuiUtils.getCurrentScreen() instanceof ContainerScreen cs) {
+            state.containerOpenWaitTicks = 0;
             processContainerIo(cs, cs.getMenu(), plInv);
+        } else {
+            state.containerOpenWaitTicks++;
+            if (state.containerOpenWaitTicks >= CONTAINER_OPEN_TIMEOUT_TICKS) {
+                state.inputOpened = false;
+                state.outputOpened = false;
+                state.containerOpenWaitTicks = 0;
+            }
         }
+    }
+
+    boolean isAwaitingOrInContainer() {
+        if (!state.inputOpened && !state.outputOpened) {
+            return false;
+        }
+        Object screen = GuiUtils.getCurrentScreen();
+        if (screen instanceof ShulkerBoxScreen || screen instanceof ContainerScreen) {
+            return true;
+        }
+        return state.containerOpenWaitTicks <= CONTAINER_OPEN_GRACE_TICKS;
     }
 
     void resetContainerFlags() {
         state.inputInRange = false;
         state.outputInRange = false;
+        state.inputOpened = false;
+        state.outputOpened = false;
+        state.containerOpenWaitTicks = 0;
     }
 
     boolean handleContainerProximity(Minecraft mc) {
-        if (state.inputOpened || state.outputOpened) {
-            return true;
-        }
-
         BlockPos input = new BlockPos(
                 Configs.Generic.INPUT_CONTAINER_X.getIntegerValue(),
                 Configs.Generic.INPUT_CONTAINER_Y.getIntegerValue(),
@@ -57,12 +82,32 @@ final class AutoTradeContainerFlow {
         double forgetRange = Configs.Generic.CONTAINER_FORGET_RANGE.getDoubleValue();
         double forgetRangeSqr = forgetRange * forgetRange;
 
+        if (mc.player.distanceToSqr(ic) > forgetRangeSqr) {
+            if (state.inputOpened) {
+                state.inputOpened = false;
+                state.containerOpenWaitTicks = 0;
+            }
+            state.inputInRange = false;
+        }
+        if (mc.player.distanceToSqr(oc) > forgetRangeSqr) {
+            if (state.outputOpened) {
+                state.outputOpened = false;
+                state.containerOpenWaitTicks = 0;
+            }
+            state.outputInRange = false;
+        }
+
+        if (state.inputOpened || state.outputOpened) {
+            return true;
+        }
+
         if (mc.player.distanceToSqr(ic) < containerRangeSqr && !state.inputInRange) {
             state.inputInRange = true;
             mc.gameMode.useItemOn(mc.player, InteractionHand.MAIN_HAND,
                     new BlockHitResult(ic, net.minecraft.core.Direction.UP, input, false));
             state.containerDelay = Configs.Generic.CONTAINER_CLOSE_DELAY.getIntegerValue();
             state.inputOpened = true;
+            state.containerOpenWaitTicks = 0;
             state.inputContainerHighlightTicks = AutoTradeTickState.TRADER_HIGHLIGHT_TICKS;
             return true;
         }
@@ -73,17 +118,9 @@ final class AutoTradeContainerFlow {
                     new BlockHitResult(oc, net.minecraft.core.Direction.UP, output, false));
             state.containerDelay = Configs.Generic.CONTAINER_CLOSE_DELAY.getIntegerValue();
             state.outputOpened = true;
+            state.containerOpenWaitTicks = 0;
             state.outputContainerHighlightTicks = AutoTradeTickState.TRADER_HIGHLIGHT_TICKS;
             return true;
-        }
-
-        if (mc.player.distanceToSqr(ic) > forgetRangeSqr) {
-            state.inputOpened = false;
-            state.inputInRange = false;
-        }
-        if (mc.player.distanceToSqr(oc) > forgetRangeSqr) {
-            state.outputOpened = false;
-            state.outputInRange = false;
         }
 
         return false;

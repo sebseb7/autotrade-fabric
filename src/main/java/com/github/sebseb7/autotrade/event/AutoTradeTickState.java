@@ -22,6 +22,8 @@ final class AutoTradeTickState {
 	boolean inputOpened;
 	boolean outputInRange;
 	boolean outputOpened;
+	/** Ticks spent waiting for a container screen after sending useItemOn. */
+	int containerOpenWaitTicks;
 
 	int traderGlowTicksRemaining;
 	int traderGlowEntityId = -1;
