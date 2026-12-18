@@ -11,8 +11,8 @@ import net.minecraft.client.Minecraft;
 //? if mc26 {
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //?} else {
-import net.minecraft.client.gui.GuiGraphics;
-//?}
+/*import net.minecraft.client.gui.GuiGraphics;
+*///?}
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.screens.Screen;
@@ -146,19 +146,25 @@ public class EnchantmentSelectionScreen extends Screen {
 		}
 	}
 
-	//? if mc26 {
+	//? if mc264 {
 	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
+	}
+	//?} elif mc26 {
+	/*@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
 		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 		graphics.centeredText(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
 	}
-	//?} else {
-	@Override
+	*///?} else {
+	/*@Override
 	public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
 		super.render(guiGraphics, mouseX, mouseY, partialTick);
 		guiGraphics.drawCenteredString(this.font, this.title, this.width / 2, 10, 0xFFFFFF);
 	}
-	//?}
+	*///?}
 
 	private void onDone() {
 		syncCheckboxSelections();

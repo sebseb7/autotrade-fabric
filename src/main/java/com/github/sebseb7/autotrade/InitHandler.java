@@ -22,9 +22,9 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 //?}
 //? if npcFlat {
-import net.minecraft.world.entity.npc.Villager;
+/*import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.WanderingTrader;
-//?}
+*///?}
 import net.minecraft.world.InteractionResult;
 
 public class InitHandler implements IInitializationHandler {

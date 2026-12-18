@@ -30,7 +30,7 @@ stonecutter {
 		mc("1.21.10", loaders = listOf("fabric"))
 		mc("1.21.11", loaders = listOf("fabric"))
 
-		vcsVersion = "26.3-fabric"
+		vcsVersion = "26.4.1-fabric"
 	}
 }
 

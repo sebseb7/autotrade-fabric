@@ -16,8 +16,8 @@ import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.entity.npc.villager.Villager;
 //?}
 //? if npcFlat {
-import net.minecraft.world.entity.npc.Villager;
-//?}
+/*import net.minecraft.world.entity.npc.Villager;
+*///?}
 
 /**
  * Merchant trade overlay strings and cost checks (extracted from the client tick flow).
@@ -126,7 +126,7 @@ final class TradeFormatHelper {
 	static int modifiedCostCount(MerchantOffer offer, ItemCost itemCost) {
 		int base = itemCost.count();
 		int demandAdd = Math.max(0, Mth.floor(base * offer.getDemand() * offer.getPriceMultiplier()));
-		return Mth.clamp(base + demandAdd + offer.getSpecialPriceDiff(), 1, itemCost.itemStack().getMaxStackSize());
+		return Math.max(1, Math.min(base + demandAdd + offer.getSpecialPriceDiff(), itemCost.itemStack().getMaxStackSize()));
 	}
 
 	private static ItemStack labelStack(ItemStack preferred, ItemStack fallback) {

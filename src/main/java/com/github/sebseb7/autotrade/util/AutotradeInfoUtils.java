@@ -28,8 +28,8 @@ public final class AutotradeInfoUtils {
 		//? if mc26 {
 		mc.player.sendSystemMessage(line);
 		//?} else {
-		mc.player.displayClientMessage(line, false);
-		//?}
+		/*mc.player.displayClientMessage(line, false);
+		*///?}
 	}
 
 	private static Component prefix(Message.MessageType type) {

@@ -16,6 +16,10 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(MerchantScreen.class)
 public interface MerchantMenuAccessor {
 
-	@Accessor("shopItem")
+	//? if mc264 {
+	@Accessor("selectedOfferIndex")
+	//?} else {
+	/*@Accessor("shopItem")
+	*///?}
 	int getShopItem();
 }

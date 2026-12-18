@@ -11,9 +11,9 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 //?}
 //? if npcFlat {
-import net.minecraft.world.entity.npc.Villager;
+/*import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.WanderingTrader;
-//?}
+*///?}
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -86,17 +86,17 @@ final class TraderInteractor {
 								//? if mc26 {
 								mc.gameMode.interact(mc.player, entity, ehr, InteractionHand.MAIN_HAND);
 								//?} else {
-								mc.gameMode.interactAt(mc.player, entity, ehr, InteractionHand.MAIN_HAND);
+								/*mc.gameMode.interactAt(mc.player, entity, ehr, InteractionHand.MAIN_HAND);
 								mc.gameMode.interact(mc.player, entity, InteractionHand.MAIN_HAND);
-								//?}
+								*///?}
 							} finally {
 								AutoTrade.autoInteracting = false;
 							}
 							//? if mc263 {
 							mc.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 							//?} else {
-							mc.player.swing(InteractionHand.MAIN_HAND);
-							//?}
+							/*mc.player.swing(InteractionHand.MAIN_HAND);
+							*///?}
 							state.postMerchantInventorySyncTicks = 0;
 							state.voidDelay = Configs.Generic.VOID_TRADING_DELAY.getIntegerValue();
 							state.villagerActive = entity.getId();

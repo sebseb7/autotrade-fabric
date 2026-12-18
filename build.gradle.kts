@@ -143,6 +143,6 @@ modrinth {
 	syncBodyFrom.set(rootProject.file("README.md").readText())
 	projectId.set("C1naQCmt")
 	uploadFile.set(tasks.jar)
-	gameVersions.addAll(listOf("26.2", "26.1.2", "1.21.10", "1.21.11"))
+	gameVersions.addAll(listOf("26.4.1", "26.3", "26.2", "26.1.2", "1.21.10", "1.21.11"))
 	loaders.add("fabric")
 }

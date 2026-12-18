@@ -16,9 +16,9 @@ import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
 //?}
 //? if npcFlat {
-import net.minecraft.world.entity.npc.Villager;
+/*import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
-//?}
+*///?}
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -179,17 +179,17 @@ public final class VillagerRoller {
 			//? if mc26 {
 			mc.gameMode.interact(mc.player, villager, ehr, InteractionHand.MAIN_HAND);
 			//?} else {
-			mc.gameMode.interactAt(mc.player, villager, ehr, InteractionHand.MAIN_HAND);
+			/*mc.gameMode.interactAt(mc.player, villager, ehr, InteractionHand.MAIN_HAND);
 			mc.gameMode.interact(mc.player, villager, InteractionHand.MAIN_HAND);
-			//?}
+			*///?}
 		} finally {
 			com.github.sebseb7.autotrade.AutoTrade.autoInteracting = false;
 		}
 		//? if mc263 {
 		mc.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		//?} else {
-		mc.player.swing(InteractionHand.MAIN_HAND);
-		//?}
+		/*mc.player.swing(InteractionHand.MAIN_HAND);
+		*///?}
 		waitTicks = 10;
 	}
 
@@ -265,8 +265,8 @@ public final class VillagerRoller {
 		//? if mc263 {
 		mc.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		//?} else {
-		mc.player.swing(InteractionHand.MAIN_HAND);
-		//?}
+		/*mc.player.swing(InteractionHand.MAIN_HAND);
+		*///?}
 		waitTicks = 20; // wait for the block to break and profession to clear
 	}
 
@@ -289,8 +289,8 @@ public final class VillagerRoller {
 		//? if mc263 {
 		mc.player.swing(InteractionHand.OFF_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		//?} else {
-		mc.player.swing(InteractionHand.OFF_HAND);
-		//?}
+		/*mc.player.swing(InteractionHand.OFF_HAND);
+		*///?}
 		waitTicks = 40; // wait for the villager to take the profession
 	}
 

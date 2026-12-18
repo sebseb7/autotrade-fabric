@@ -18,8 +18,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 //? if mc26 {
 import net.minecraft.world.inventory.ContainerInput;
 //?} else {
-import net.minecraft.world.inventory.ClickType;
-//?}
+/*import net.minecraft.world.inventory.ClickType;
+*///?}
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -43,8 +43,8 @@ final class ContainerIoHelper {
 		//? if mc26 {
 		mc.gameMode.handleContainerInput(menu.containerId, slot.index, 0, ContainerInput.QUICK_MOVE, mc.player);
 		//?} else {
-		mc.gameMode.handleInventoryMouseClick(menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, mc.player);
-		//?}
+		/*mc.gameMode.handleInventoryMouseClick(menu.containerId, slot.index, 0, ClickType.QUICK_MOVE, mc.player);
+		*///?}
 	}
 
 	/**
@@ -76,8 +76,8 @@ final class ContainerIoHelper {
 		//? if mc26 {
 		mc.gameMode.handleContainerInput(menu.containerId, slotId, button, ContainerInput.PICKUP, mc.player);
 		//?} else {
-		mc.gameMode.handleInventoryMouseClick(menu.containerId, slotId, button, ClickType.PICKUP, mc.player);
-		//?}
+		/*mc.gameMode.handleInventoryMouseClick(menu.containerId, slotId, button, ClickType.PICKUP, mc.player);
+		*///?}
 	}
 
 	/** First player inventory slot in this menu that can accept {@code carried} (merge or empty). */

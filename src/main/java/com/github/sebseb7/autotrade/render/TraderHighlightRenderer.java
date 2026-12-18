@@ -14,23 +14,26 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 //?}
 //? if traderWireframe121 {
-import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
+/*import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
-//?}
-//? if traderWireframeMc26 {
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+*///?}
+//? if mc264 {
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
-//?}
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
+//?} elif traderWireframeMc26 {
+/*import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+*///?}
 //? if traderWireframe121 || traderWireframeMc26Old {
-import net.minecraft.client.renderer.MultiBufferSource;
+/*import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ShapeRenderer;
-//?}
+*///?}
 //? if traderWireframe12110 {
-import net.minecraft.client.renderer.RenderType;
-//?}
+/*import net.minecraft.client.renderer.RenderType;
+*///?}
 //? if traderWireframe12111 || traderWireframeMc26Old {
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-//?}
+/*import net.minecraft.client.renderer.rendertype.RenderTypes;
+*///?}
 //? if mc262 {
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -47,12 +50,14 @@ public final class TraderHighlightRenderer {
 	}
 
 	public static void register() {
-		//? if traderWireframeMc26 {
-		LevelRenderEvents.AFTER_SOLID_FEATURES.register(TraderHighlightRenderer::renderLevelMc26);
-		//?}
+		//? if mc264 {
+		LevelRenderEvents.COLLECT_SUBMITS.register(TraderHighlightRenderer::renderLevelMc26);
+		//?} elif traderWireframeMc26 {
+		/*LevelRenderEvents.AFTER_SOLID_FEATURES.register(TraderHighlightRenderer::renderLevelMc26);
+		*///?}
 		//? if traderWireframe121 {
-		WorldRenderEvents.END_MAIN.register(TraderHighlightRenderer::renderWorld121);
-		//?}
+		/*WorldRenderEvents.END_MAIN.register(TraderHighlightRenderer::renderWorld121);
+		*///?}
 	}
 
 	//? if traderWireframeRender {
@@ -61,19 +66,23 @@ public final class TraderHighlightRenderer {
 	private static final int OUTPUT_CONTAINER_COLOR = 0xFF6666FF;
 
 	//? if traderWireframe12111 || traderWireframeMc26Old {
-	private static final float LINE_WIDTH = 2.5F;
-	//?}
+	/*private static final float LINE_WIDTH = 2.5F;
+	*///?}
 
 	//? if mc262 {
 	private static final float LINE_WIDTH_262 = 2.5F;
 	//?}
 
 	//? if traderWireframe121 || traderWireframeMc26Old {
-	private static final ShapeRenderer SHAPE_RENDERER = new ShapeRenderer();
-	//?}
+	/*private static final ShapeRenderer SHAPE_RENDERER = new ShapeRenderer();
+	*///?}
 
+	//? if mc264 {
+	private static void renderLevelMc26(LevelSubmitContext context) {
+	//?} elif traderWireframeMc26 {
+	/*private static void renderLevelMc26(LevelRenderContext context) {
+	*///?}
 	//? if traderWireframeMc26 {
-	private static void renderLevelMc26(LevelRenderContext context) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) {
 			return;
@@ -105,9 +114,14 @@ public final class TraderHighlightRenderer {
 	}
 	//?}
 
-	//? if mc262 {
-	private static void submitLevelOutline(LevelRenderContext context, PoseStack drawPose,
+	//? if mc264 {
+	private static void submitLevelOutline(LevelSubmitContext context, PoseStack drawPose,
 			Vec3 camera, float tickDelta, Entity trader, int inTicks, int outTicks) {
+	//?} elif mc262 {
+	/*private static void submitLevelOutline(LevelRenderContext context, PoseStack drawPose,
+			Vec3 camera, float tickDelta, Entity trader, int inTicks, int outTicks) {
+	*///?}
+	//? if mc262 {
 		SubmitNodeCollector collector = context.submitNodeCollector();
 		OrderedSubmitNodeCollector ordered = collector.order(0);
 
@@ -152,7 +166,7 @@ public final class TraderHighlightRenderer {
 	//?}
 
 	//? if traderWireframe121 {
-	private static void renderWorld121(WorldRenderContext context) {
+	/*private static void renderWorld121(WorldRenderContext context) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null) {
 			return;
@@ -172,18 +186,18 @@ public final class TraderHighlightRenderer {
 
 		final VertexConsumer consumer;
 		//? if traderWireframe12110 {
-		consumer = vertexConsumers.getBuffer(RenderType.lines());
-		//?}
+		/^consumer = vertexConsumers.getBuffer(RenderType.lines());
+		^///?}
 		//? if traderWireframe12111 {
-		/*consumer = vertexConsumers.getBuffer(RenderTypes.lines());
-		*///?}
+		/^consumer = vertexConsumers.getBuffer(RenderTypes.lines());
+		^///?}
 
 		renderBoxes(drawPose, consumer, camera, tickDelta, trader, inTicks, outTicks);
 	}
-	//?}
+	*///?}
 
 	//? if traderWireframe121 || traderWireframeMc26Old {
-	private static void renderBoxes(PoseStack drawPose, VertexConsumer consumer, Vec3 camera,
+	/*private static void renderBoxes(PoseStack drawPose, VertexConsumer consumer, Vec3 camera,
 			float tickDelta, Entity trader, int inTicks, int outTicks) {
 		if (trader != null) {
 			double offX = Mth.lerp(tickDelta, trader.xOld, trader.getX()) - trader.getX();
@@ -218,13 +232,13 @@ public final class TraderHighlightRenderer {
 
 	private static void renderShape(PoseStack drawPose, VertexConsumer consumer, AABB cameraRelative, int color) {
 		//? if traderWireframe12110 {
-		SHAPE_RENDERER.renderShape(drawPose, consumer, Shapes.create(cameraRelative), 0.0D, 0.0D, 0.0D, color);
-		//?}
+		/^SHAPE_RENDERER.renderShape(drawPose, consumer, Shapes.create(cameraRelative), 0.0D, 0.0D, 0.0D, color);
+		^///?}
 		//? if traderWireframe12111 || traderWireframeMc26 {
 		SHAPE_RENDERER.renderShape(drawPose, consumer, Shapes.create(cameraRelative), 0.0D, 0.0D, 0.0D, color,
 				LINE_WIDTH);
 		//?}
 	}
-	//?}
+	*///?}
 	//?}
 }

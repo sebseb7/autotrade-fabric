@@ -30,10 +30,10 @@ import net.minecraft.world.entity.npc.villager.VillagerProfession;
 import net.minecraft.world.entity.npc.wanderingtrader.WanderingTrader;
 //?}
 //? if npcFlat {
-import net.minecraft.world.entity.npc.Villager;
+/*import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.WanderingTrader;
-//?}
+*///?}
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -282,16 +282,16 @@ public final class MerchantScreenButtonInjector {
 		//? if mc26 {
 		Screens.getWidgets(screen).add(button);
 		//?} else {
-		Screens.getButtons(screen).add(button);
-		//?}
+		/*Screens.getButtons(screen).add(button);
+		*///?}
 	}
 
 	private static void addScreenWidget(Screen screen, StringWidget widget) {
 		//? if mc26 {
 		Screens.getWidgets(screen).add(widget);
 		//?} else {
-		Screens.getButtons(screen).add(widget);
-		//?}
+		/*Screens.getButtons(screen).add(widget);
+		*///?}
 	}
 
 	private static void registerAutotradeToggleRefresh(Screen screen, Button enableAutotrade) {
