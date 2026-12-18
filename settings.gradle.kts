@@ -23,6 +23,7 @@ stonecutter {
 		fun mc(mcVersion: String, name: String = mcVersion, loaders: Iterable<String>) =
 			loaders.forEach { vers("$name-$it", mcVersion) }
 
+		mc("26.4.1", loaders = listOf("fabric"))
 		mc("26.3", loaders = listOf("fabric"))
 		mc("26.2", loaders = listOf("fabric"))
 		mc("26.1.2", loaders = listOf("fabric"))

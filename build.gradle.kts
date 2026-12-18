@@ -3,6 +3,7 @@ import java.time.format.DateTimeFormatter
 import org.gradle.jvm.toolchain.JavaLanguageVersion
 
 plugins {
+	id("fabric-loom") version "1.19.7" apply false
 	id("dev.isxander.modstitch.base") version "0.8.5"
 	id("com.modrinth.minotaur") version "2.+"
 }
@@ -12,6 +13,16 @@ repositories {
 	maven("https://maven.fabricmc.net/")
 	maven("https://api.modrinth.com/maven")
 	maven("https://maven.terraformersmc.com/releases/")
+	maven("https://masa.dy.fi/maven/sakura-ryoko") {
+		content {
+			includeGroupAndSubgroups("fi.dy.masa")
+		}
+	}
+	maven("https://maven.fallenbreath.me/releases") {
+		content {
+			includeGroupAndSubgroups("me.fallenbreath")
+		}
+	}
 	maven("https://jitpack.io")
 }
 
@@ -20,7 +31,7 @@ val minecraft = findProperty("deps.minecraft")?.toString()
 
 val javaLanguageVersion = when (minecraft) {
 	"1.21.10", "1.21.11" -> 21
-	"26.1.2", "26.2", "26.3" -> 25
+	"26.1.2", "26.2", "26.3", "26.4.1" -> 25
 	else -> error("Add Java toolchain mapping for Minecraft $minecraft in build.gradle.kts.")
 }
 
@@ -55,6 +66,7 @@ modstitch {
 		replacementProperties.put(
 			"fabric_api_dependency",
 			when (minecraft) {
+				"26.4.1" -> ">=0.169.5"
 				"26.3" -> ">=0.160.6"
 				"26.2" -> ">=0.153.0"
 				"26.1.2" -> ">=0.145.0"
@@ -85,17 +97,18 @@ stonecutter {
 		"neoforge" to loader.equals("neoforge", ignoreCase = true),
 		"forge" to loader.equals("forge", ignoreCase = true),
 		"vanilla" to loader.equals("vanilla", ignoreCase = true),
-		"mc26" to (minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2"),
-		"mc262" to (minecraft == "26.3" || minecraft == "26.2"),
-		"mc263" to (minecraft == "26.3"),
+		"mc26" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2"),
+		"mc262" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2"),
+		"mc263" to (minecraft == "26.4.1" || minecraft == "26.3"),
+		"mc264" to (minecraft == "26.4.1"),
 		"traderWireframeMc26Old" to (minecraft == "26.1.2"),
 		// TraderHighlightRenderer: MC 26 uses Fabric LevelRenderEvents; 1.21.x uses WorldRenderEvents (v1.world).
-		"traderWireframeRender" to (minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11" || minecraft == "1.21.10"),
-		"traderWireframeMc26" to (minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2"),
+		"traderWireframeRender" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11" || minecraft == "1.21.10"),
+		"traderWireframeMc26" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2"),
 		"traderWireframe121" to (minecraft == "1.21.10" || minecraft == "1.21.11"),
 		"traderWireframe12110" to (minecraft == "1.21.10"),
 		"traderWireframe12111" to (minecraft == "1.21.11"),
-		"npcSplit" to (minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11"),
+		"npcSplit" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11"),
 		"npcFlat" to (minecraft == "1.21.10"),
 	)
 }
@@ -106,7 +119,11 @@ dependencies {
 	val modMenu = findProperty("mod_menu_version")?.toString() ?: error("mod_menu_version")
 
 	modstitchModImplementation("net.fabricmc.fabric-api:fabric-api:$fabricApi")
-	modstitchModImplementation("maven.modrinth:malilib:$malilib")
+	if (minecraft == "26.4.1") {
+		modstitchModImplementation("fi.dy.masa.malilib:malilib-fabric-$minecraft:$malilib")
+	} else {
+		modstitchModImplementation("maven.modrinth:malilib:$malilib")
+	}
 	modstitchModCompileOnly("com.terraformersmc:modmenu:$modMenu")
 }
 
