@@ -1,0 +1,45 @@
+plugins {
+	id 'fabric-loom' version '1.6.12'
+}
+
+version = '0.0.10+mc1.20.6'
+group = 'com.github.sebseb7.autotrade'
+base.archivesName = 'autotrade-fabric'
+
+repositories {
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+	maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+	minecraft 'com.mojang:minecraft:1.20.6'
+	mappings 'net.fabricmc:yarn:1.20.6+build.3:v2'
+	modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+	modImplementation 'maven.modrinth:malilib:0.19.2'
+	modCompileOnly 'com.terraformersmc:modmenu:10.0.0'
+}
+
+java {
+	withSourcesJar()
+	toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+sourceSets.main {
+	java.srcDir '../src/main/java'
+	resources.srcDir '../src/main/resources'
+}
+
+processResources {
+	inputs.property 'mod_version', project.version
+	filesMatching('fabric.mod.json') {
+		expand mod_version: project.version, minecraft_dependency: "1.20.6", malilib_dependency: ">=0.19.2"
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 21
+}

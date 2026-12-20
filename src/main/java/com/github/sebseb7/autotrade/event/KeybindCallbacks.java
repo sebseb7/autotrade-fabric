@@ -1,6 +1,7 @@
 package com.github.sebseb7.autotrade.event;
 
 import com.github.sebseb7.autotrade.AutoTrade;
+import com.github.sebseb7.autotrade.TradeCompat;
 import com.github.sebseb7.autotrade.config.Configs;
 import com.github.sebseb7.autotrade.config.Hotkeys;
 import com.github.sebseb7.autotrade.gui.GuiConfigs;
@@ -54,7 +55,7 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 	private boolean outputOpened = false;
 	private int tickCount = 0;
 	private int voidDelay = 0;
-	private int screenOpened = 0;
+	private int villagerId;
 
 	public static KeybindCallbacks getInstance() {
 		return INSTANCE;
@@ -202,14 +203,19 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 	@Override
 	public void onClientTick(MinecraftClient mc) {
 
-		if (voidDelay > 0) {
-			voidDelay--;
+		if (!functionalityEnabled() || mc.player == null || mc.world == null) {
+			voidDelay = 0;
 			return;
 		}
 
-		if (this.functionalityEnabled() == false || mc.player == null) {
+		if (voidDelay > 0) {
+			if (TradeCompat.canCountDown(mc, villagerId)) {
+				voidDelay--;
+			}
 			return;
 		}
+
+		TradeCompat.updateSelectors(mc);
 
 		if (GuiUtils.getCurrentScreen() instanceof MerchantScreen) {
 			if (state == false) {
@@ -222,7 +228,7 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 				for (int i = 0; i < offers.size(); i++) {
 					TradeOffer offer = offers.get(i);
 					ItemStack sellItem = offer.getSellItem();
-					ItemStack buyItem = offer.getAdjustedFirstBuyItem();
+					ItemStack buyItem = TradeCompat.getFirstBuyItem(offer);
 					String sellId = Registries.ITEM.getId(sellItem.getItem()).toString();
 					String buyId = Registries.ITEM.getId(buyItem.getItem()).toString();
 
@@ -301,6 +307,7 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 							found = true;
 							newVillagersInRange.add(entity);
 							mc.interactionManager.interactEntity(mc.player, entity, Hand.MAIN_HAND);
+							villagerId = entity.getId();
 							voidDelay = Configs.Generic.VOID_TRADING_DELAY.getIntegerValue();
 							state = false;
 							break;

@@ -7,6 +7,8 @@ plugins {
 sourceCompatibility = JavaVersion.VERSION_17
 targetCompatibility = JavaVersion.VERSION_17
 
+sourceSets.main.java.srcDir 'src/legacy/java'
+
 repositories {
 	maven { url 'https://masa.dy.fi/maven' }
 	maven { url 'https://maven.terraformersmc.com/releases/' }
@@ -34,9 +36,13 @@ if (version.endsWith('-dev')) {
 
 processResources {
 	inputs.property "mod_version", project.mod_version
+	inputs.property "minecraft_version", project.minecraft_version
+	inputs.property "malilib_version", project.malilib_version
 
 	filesMatching("fabric.mod.json") {
-		expand "mod_version": project.mod_version
+		expand mod_version: project.mod_version,
+				minecraft_dependency: project.minecraft_version,
+				malilib_dependency: ">=${project.malilib_version}"
 	}
 }
 
