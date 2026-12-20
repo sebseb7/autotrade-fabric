@@ -16,6 +16,7 @@ import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.malilib.util.InfoUtils;
 import java.util.HashMap;
 import java.util.Vector;
+import net.minecraft.block.Blocks;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.screen.ingame.GenericContainerScreen;
 import net.minecraft.client.gui.screen.ingame.HandledScreen;
@@ -25,13 +26,12 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.VillagerEntity;
 import net.minecraft.entity.passive.WanderingTraderEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.Inventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.network.packet.c2s.play.SelectMerchantTradeC2SPacket;
 import net.minecraft.registry.Registries;
-import net.minecraft.screen.GenericContainerScreenHandler;
 import net.minecraft.screen.MerchantScreenHandler;
 import net.minecraft.screen.ScreenHandler;
-import net.minecraft.screen.ShulkerBoxScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
 import net.minecraft.util.ActionResult;
@@ -44,12 +44,14 @@ import net.minecraft.village.TradeOffer;
 import net.minecraft.village.TradeOfferList;
 
 public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
+	private static final int CONTAINER_TIMEOUT = 40;
 	private static final KeybindCallbacks INSTANCE = new KeybindCallbacks();
 
 	private Vector<Entity> villagersInRange = new Vector<Entity>();
 
 	private boolean state = false;
 	private boolean inputInRange = false;
+	private int containerWait;
 	private boolean inputOpened = false;
 	private boolean outputInRange = false;
 	private boolean outputOpened = false;
@@ -205,6 +207,8 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 
 		if (!functionalityEnabled() || mc.player == null || mc.world == null) {
 			voidDelay = 0;
+			containerWait = 0;
+			inputInRange = outputInRange = inputOpened = outputOpened = false;
 			return;
 		}
 
@@ -266,29 +270,28 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 			return;
 		}
 
-		if (GuiUtils.getCurrentScreen() instanceof ShulkerBoxScreen) {
-			ShulkerBoxScreen screen = (ShulkerBoxScreen) GuiUtils.getCurrentScreen();
-			ShulkerBoxScreenHandler handler = screen.getScreenHandler();
-			if (inputOpened) {
-				processInput(handler);
-				screen.close();
+		// Wait for the requested screen and its first slot update before opening another container.
+		if (inputOpened || outputOpened) {
+			containerWait++;
+			if (mc.currentScreen instanceof ShulkerBoxScreen || mc.currentScreen instanceof GenericContainerScreen) {
+				ScreenHandler handler = mc.player.currentScreenHandler;
+				if (handler.getRevision() == 0 && containerWait < CONTAINER_TIMEOUT) {
+					return;
+				}
+				if (inputOpened) {
+					processInput(handler);
+				} else {
+					processOutput(handler);
+				}
+				mc.currentScreen.close();
+				containerWait = 0;
+				return;
 			}
-			if (outputOpened) {
-				processOutput(handler);
-				screen.close();
+			if (containerWait < CONTAINER_TIMEOUT) {
+				return;
 			}
-		}
-		if (GuiUtils.getCurrentScreen() instanceof GenericContainerScreen) {
-			GenericContainerScreen screen = (GenericContainerScreen) GuiUtils.getCurrentScreen();
-			GenericContainerScreenHandler handler = screen.getScreenHandler();
-			if (inputOpened) {
-				processInput(handler);
-				screen.close();
-			}
-			if (outputOpened) {
-				processOutput(handler);
-				screen.close();
-			}
+			inputOpened = outputOpened = false;
+			containerWait = 0;
 		}
 
 		if (GuiUtils.getCurrentScreen() instanceof HandledScreen) {
@@ -335,7 +338,7 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 				Configs.Generic.OUTPUT_CONTAINER_Y.getIntegerValue(),
 				Configs.Generic.OUTPUT_CONTAINER_Z.getIntegerValue());
 
-		if ((input.toCenterPos().distanceTo(mc.player.getPos()) < 4) && (inputInRange == false)) {
+		if (!inputInRange && canOpenContainer(mc, input)) {
 			inputInRange = true;
 			ActionResult result = mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND,
 					new BlockHitResult(input.toCenterPos(), Direction.UP, input, false));
@@ -344,7 +347,7 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 				return;
 			}
 		}
-		if ((output.toCenterPos().distanceTo(mc.player.getPos()) < 4) && (outputInRange == false)) {
+		if (!outputInRange && canOpenContainer(mc, output)) {
 			outputInRange = true;
 			ActionResult result = mc.interactionManager.interactBlock(mc.player, Hand.MAIN_HAND,
 					new BlockHitResult(output.toCenterPos(), Direction.UP, output, false));
@@ -380,5 +383,11 @@ public class KeybindCallbacks implements IHotkeyCallback, IClientTickHandler {
 			}
 		}
 
+	}
+
+	private boolean canOpenContainer(MinecraftClient mc, BlockPos pos) {
+		// The player position can arrive before the destination chunk after teleporting.
+		return pos.toCenterPos().distanceTo(mc.player.getPos()) < 4
+				&& (mc.world.getBlockEntity(pos) instanceof Inventory || mc.world.getBlockState(pos).isOf(Blocks.ENDER_CHEST));
 	}
 }
