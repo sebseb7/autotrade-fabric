@@ -76,11 +76,19 @@ public class EnchantmentSelectionScreen extends Screen {
 		entries = new ArrayList<>();
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level != null) {
+			//? if mc1206 {
+			/*Registry<Enchantment> registry = net.minecraft.core.registries.BuiltInRegistries.ENCHANTMENT;
+			*///?} else {
 			Registry<Enchantment> registry = mc.level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+			//?}
 			var ids = new ArrayList<>(registry.keySet());
 			ids.sort((a, b) -> a.toString().compareTo(b.toString()));
 			for (var id : ids) {
+				//? if mc1206 {
+				/*Enchantment ench = registry.get(id);
+				*///?} else {
 				Enchantment ench = registry.getValue(id);
+				//?}
 				if (ench == null) {
 					continue;
 				}

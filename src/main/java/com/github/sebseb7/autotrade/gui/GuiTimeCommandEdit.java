@@ -58,10 +58,14 @@ public class GuiTimeCommandEdit extends GuiStringListEdit {
 	public void removed() {
 		if (!this.saved) {
 			// Discard the changes: restore the list as it was when the editor opened.
+			//? if mc1206 {
+			/*this.config.setStrings(this.originalStrings);
+			*///?} else {
 			this.config.getStrings().clear();
 			this.config.getStrings().addAll(this.originalStrings);
 			this.config.markDirty();
 			this.config.setModified();
+			//?}
 		} else {
 			if (this.getListWidget() != null && this.getListWidget().wereConfigsModified()) {
 				this.getListWidget().applyPendingModifications();
@@ -111,8 +115,10 @@ public class GuiTimeCommandEdit extends GuiStringListEdit {
 				if (actualValue.isEmpty() || actualValue.isBlank()) {
 					String defaultVal = getDefaultEntryValue();
 					config.getStrings().set(listIndex, defaultVal);
+					//? if !mc1206 {
 					config.markDirty();
 					config.setModified();
+					//?}
 					actualValue = defaultVal;
 				}
 

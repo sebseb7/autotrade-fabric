@@ -76,7 +76,11 @@ public class InitHandler implements IInitializationHandler {
 			if (world.isClientSide()) {
 				com.github.sebseb7.autotrade.event.VillagerRoller.getInstance().stop(net.minecraft.client.Minecraft.getInstance());
 			}
+			//? if mc1206 {
+			/*return net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand));
+			*///?} else {
 			return net.minecraft.world.InteractionResult.PASS;
+			//?}
 		});
 
 		ValueChangeCallback valueChangeCallback = new ValueChangeCallback();

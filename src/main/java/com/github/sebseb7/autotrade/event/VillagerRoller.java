@@ -244,7 +244,11 @@ public final class VillagerRoller {
 	}
 
 	private boolean isLibrarian(Villager villager) {
+		//? if mc1206 {
+		/*return villager.getVillagerData().getProfession() == VillagerProfession.LIBRARIAN;
+		*///?} else {
 		return villager.getVillagerData().profession().is(VillagerProfession.LIBRARIAN);
+		//?}
 	}
 
 	/** Break the lectern above the player using the main-hand axe. */

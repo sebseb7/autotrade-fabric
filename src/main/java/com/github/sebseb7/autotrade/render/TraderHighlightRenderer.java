@@ -13,6 +13,12 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 //?}
+//? if traderWireframe1206 {
+/*import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.RenderType;
+*///?}
 //? if traderWireframe121 {
 /*import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
@@ -57,6 +63,9 @@ public final class TraderHighlightRenderer {
 		*///?}
 		//? if traderWireframe121 {
 		/*WorldRenderEvents.END_MAIN.register(TraderHighlightRenderer::renderWorld121);
+		*///?}
+		//? if traderWireframe1206 {
+		/*WorldRenderEvents.LAST.register(TraderHighlightRenderer::renderWorld1206);
 		*///?}
 	}
 
@@ -164,6 +173,64 @@ public final class TraderHighlightRenderer {
 				color, LINE_WIDTH_262, true);
 	}
 	//?}
+
+	//? if traderWireframe1206 {
+	/*private static void renderWorld1206(WorldRenderContext context) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null) {
+			return;
+		}
+		KeybindCallbacks kb = KeybindCallbacks.getInstance();
+		Entity trader = kb.getTraderHighlightEntity(mc);
+		int inTicks = kb.getInputContainerHighlightTicks();
+		int outTicks = kb.getOutputContainerHighlightTicks();
+		if (trader == null && inTicks <= 0 && outTicks <= 0) {
+			return;
+		}
+
+		var vertexConsumers = context.consumers();
+		PoseStack drawPose = context.matrixStack();
+		if (vertexConsumers == null || drawPose == null) {
+			return;
+		}
+		Vec3 camera = context.camera().getPosition();
+		float tickDelta = context.tickDelta();
+		VertexConsumer consumer = vertexConsumers.getBuffer(RenderType.lines());
+
+		if (trader != null) {
+			double offX = Mth.lerp(tickDelta, trader.xOld, trader.getX()) - trader.getX();
+			double offY = Mth.lerp(tickDelta, trader.yOld, trader.getY()) - trader.getY();
+			double offZ = Mth.lerp(tickDelta, trader.zOld, trader.getZ()) - trader.getZ();
+			AABB worldBox = trader.getBoundingBox().move(offX, offY, offZ);
+			renderLineBox1206(drawPose, consumer, worldBox.move(-camera.x, -camera.y, -camera.z),
+					kb.getTraderGlowColor());
+		}
+
+		if (inTicks > 0) {
+			BlockPos in = new BlockPos(Configs.Generic.INPUT_CONTAINER_X.getIntegerValue(),
+					Configs.Generic.INPUT_CONTAINER_Y.getIntegerValue(),
+					Configs.Generic.INPUT_CONTAINER_Z.getIntegerValue());
+			AABB world = AABB.encapsulatingFullBlocks(in, in);
+			renderLineBox1206(drawPose, consumer, world.move(-camera.x, -camera.y, -camera.z), INPUT_CONTAINER_COLOR);
+		}
+
+		if (outTicks > 0) {
+			BlockPos out = new BlockPos(Configs.Generic.OUTPUT_CONTAINER_X.getIntegerValue(),
+					Configs.Generic.OUTPUT_CONTAINER_Y.getIntegerValue(),
+					Configs.Generic.OUTPUT_CONTAINER_Z.getIntegerValue());
+			AABB world = AABB.encapsulatingFullBlocks(out, out);
+			renderLineBox1206(drawPose, consumer, world.move(-camera.x, -camera.y, -camera.z), OUTPUT_CONTAINER_COLOR);
+		}
+	}
+
+	private static void renderLineBox1206(PoseStack drawPose, VertexConsumer consumer, AABB cameraRelative, int color) {
+		float a = ((color >>> 24) & 0xFF) / 255.0F;
+		float r = ((color >>> 16) & 0xFF) / 255.0F;
+		float g = ((color >>> 8) & 0xFF) / 255.0F;
+		float b = (color & 0xFF) / 255.0F;
+		LevelRenderer.renderLineBox(drawPose, consumer, cameraRelative, r, g, b, a);
+	}
+	*///?}
 
 	//? if traderWireframe121 {
 	/*private static void renderWorld121(WorldRenderContext context) {

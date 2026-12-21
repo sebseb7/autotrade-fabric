@@ -146,8 +146,13 @@ public class GuiConfigs extends GuiConfigsBase {
 			super(x, y, width, height, labelWidth, configWidth, wrapper, listIndex, host, parent);
 		}
 
+		//? if mc1206 {
+		/*@Override
+		protected void addConfigOption(int x, int y, float zLevel, int labelWidth, int configWidth, fi.dy.masa.malilib.config.IConfigBase config) {
+		*///?} else {
 		@Override
 		protected void addConfigOption(int x, int y, int labelWidth, int configWidth, fi.dy.masa.malilib.config.IConfigBase config) {
+		//?}
 			// Use the custom editor for the timeCommands config
 			if (config instanceof fi.dy.masa.malilib.config.IConfigStringList stringListConfig
 					&& "timeCommands".equals(config.getName())) {
@@ -166,7 +171,11 @@ public class GuiConfigs extends GuiConfigsBase {
 						stringListConfig, this.host, this.host.getDialogHandler());
 				this.addConfigButtonEntry(x + configWidth + 2, y, (fi.dy.masa.malilib.config.IConfigResettable) config, optionButton);
 			} else {
+				//? if mc1206 {
+				/*super.addConfigOption(x, y, zLevel, labelWidth, configWidth, config);
+				*///?} else {
 				super.addConfigOption(x, y, labelWidth, configWidth, config);
+				//?}
 			}
 		}
 	}

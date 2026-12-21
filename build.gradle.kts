@@ -30,7 +30,7 @@ val minecraft = findProperty("deps.minecraft")?.toString()
 	?: error("deps.minecraft must be set by the active Stonecutter target (see versions/*/gradle.properties).")
 
 val javaLanguageVersion = when (minecraft) {
-	"1.21.10", "1.21.11" -> 21
+	"1.20.6", "1.21.10", "1.21.11" -> 21
 	"26.1.2", "26.2", "26.3", "26.4.1" -> 25
 	else -> error("Add Java toolchain mapping for Minecraft $minecraft in build.gradle.kts.")
 }
@@ -72,6 +72,7 @@ modstitch {
 				"26.1.2" -> ">=0.145.0"
 				"1.21.11" -> ">=0.140.0"
 				"1.21.10" -> ">=0.136.0"
+				"1.20.6" -> ">=0.100.0"
 				else -> error("fabric_api_dependency mapping for $minecraft")
 			},
 		)
@@ -101,15 +102,17 @@ stonecutter {
 		"mc262" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2"),
 		"mc263" to (minecraft == "26.4.1" || minecraft == "26.3"),
 		"mc264" to (minecraft == "26.4.1"),
+		"mc1206" to (minecraft == "1.20.6"),
 		"traderWireframeMc26Old" to (minecraft == "26.1.2"),
-		// TraderHighlightRenderer: MC 26 uses Fabric LevelRenderEvents; 1.21.x uses WorldRenderEvents (v1.world).
-		"traderWireframeRender" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11" || minecraft == "1.21.10"),
+		// TraderHighlightRenderer: MC 26 uses Fabric LevelRenderEvents; 1.21.x uses WorldRenderEvents (v1.world); 1.20.6 uses WorldRenderEvents (v1).
+		"traderWireframeRender" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11" || minecraft == "1.21.10" || minecraft == "1.20.6"),
 		"traderWireframeMc26" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2"),
 		"traderWireframe121" to (minecraft == "1.21.10" || minecraft == "1.21.11"),
 		"traderWireframe12110" to (minecraft == "1.21.10"),
 		"traderWireframe12111" to (minecraft == "1.21.11"),
+		"traderWireframe1206" to (minecraft == "1.20.6"),
 		"npcSplit" to (minecraft == "26.4.1" || minecraft == "26.3" || minecraft == "26.2" || minecraft == "26.1.2" || minecraft == "1.21.11"),
-		"npcFlat" to (minecraft == "1.21.10"),
+		"npcFlat" to (minecraft == "1.21.10" || minecraft == "1.20.6"),
 	)
 }
 
@@ -143,6 +146,6 @@ modrinth {
 	syncBodyFrom.set(rootProject.file("README.md").readText())
 	projectId.set("C1naQCmt")
 	uploadFile.set(tasks.jar)
-	gameVersions.addAll(listOf("26.4.1", "26.3", "26.2", "26.1.2", "1.21.10", "1.21.11"))
+	gameVersions.addAll(listOf("26.4.1", "26.3", "26.2", "26.1.2", "1.21.10", "1.21.11", "1.20.6"))
 	loaders.add("fabric")
 }

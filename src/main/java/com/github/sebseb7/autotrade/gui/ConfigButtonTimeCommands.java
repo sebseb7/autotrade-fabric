@@ -7,7 +7,9 @@ import fi.dy.masa.malilib.gui.interfaces.IConfigGui;
 import fi.dy.masa.malilib.gui.interfaces.IDialogHandler;
 import fi.dy.masa.malilib.util.GuiUtils;
 import fi.dy.masa.malilib.util.StringUtils;
+//? if !mc1206 {
 import net.minecraft.client.input.MouseButtonEvent;
+//?}
 
 /**
  * Custom button for editing the time-triggered command list that opens the
@@ -29,6 +31,16 @@ public class ConfigButtonTimeCommands extends ButtonGeneric {
 		this.updateDisplayString();
 	}
 
+	//? if mc1206 {
+	/*@Override
+	protected boolean onMouseClickedImpl(int mouseX, int mouseY, int mouseButton) {
+		super.onMouseClickedImpl(mouseX, mouseY, mouseButton);
+
+		GuiBase.openGui(new GuiTimeCommandEdit(this.config, this.dialogHandler, GuiUtils.getCurrentScreen()));
+
+		return true;
+	}
+	*///?} else {
 	@Override
 	protected boolean onMouseClickedImpl(MouseButtonEvent click, boolean doubleClick) {
 		super.onMouseClickedImpl(click, doubleClick);
@@ -37,6 +49,7 @@ public class ConfigButtonTimeCommands extends ButtonGeneric {
 
 		return true;
 	}
+	//?}
 
 	@Override
 	public void updateDisplayString() {

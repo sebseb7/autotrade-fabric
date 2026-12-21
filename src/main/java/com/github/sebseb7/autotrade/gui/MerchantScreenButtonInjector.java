@@ -131,8 +131,13 @@ public final class MerchantScreenButtonInjector {
 		// the actual Villager entity, so we use the villager whose screen is open.
 		Entity activeTrader = com.github.sebseb7.autotrade.event.KeybindCallbacks.getInstance()
 				.getActiveVillagerEntity(client);
+		//? if mc1206 {
+		/*if (activeTrader instanceof Villager villager
+				&& villager.getVillagerData().getProfession() == VillagerProfession.LIBRARIAN) {
+		*///?} else {
 		if (activeTrader instanceof Villager villager
 				&& villager.getVillagerData().profession().is(VillagerProfession.LIBRARIAN)) {
+		//?}
 			Button rollButton = Button
 					.builder(Component.translatable("autotrade.gui.button.roll"), btn -> {
 						com.github.sebseb7.autotrade.event.VillagerRoller.getInstance()
@@ -145,7 +150,7 @@ public final class MerchantScreenButtonInjector {
 					"[AutoTrade] Roll button hidden: active trader is {} (not a librarian)",
 					activeTrader == null ? "null"
 							: activeTrader instanceof Villager v
-									? v.getVillagerData().profession().getRegisteredName()
+									? villagerProfessionName(v)
 									: activeTrader.getClass().getSimpleName());
 		}
 
@@ -276,6 +281,15 @@ public final class MerchantScreenButtonInjector {
 		addScreenButton(screen, openSettings);
 		addScreenButton(screen, enableAutotrade);
 		registerInventoryButtonLayout(screen, openSettings, enableAutotrade, bw, h, gap);
+	}
+
+	private static String villagerProfessionName(Villager villager) {
+		//? if mc1206 {
+		/*return net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION
+				.getKey(villager.getVillagerData().getProfession()).toString();
+		*///?} else {
+		return villager.getVillagerData().profession().getRegisteredName();
+		//?}
 	}
 
 	private static void addScreenButton(Screen screen, Button button) {

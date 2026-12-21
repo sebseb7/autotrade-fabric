@@ -9,8 +9,12 @@ public class Hotkeys {
 	private static final String HOTKEYS_KEY = Reference.MOD_ID + ".config.hotkeys";
 
 	private static ConfigHotkey i18n(ConfigHotkey config) {
+		//? if mc1206 {
+		/*return config;
+		*///?} else {
 		config.apply(HOTKEYS_KEY);
 		return config.translatedName(HOTKEYS_KEY + ".prettyName." + config.getName());
+		//?}
 	}
 
 	public static final ConfigHotkey TOGGLE_KEY = i18n(new ConfigHotkey("toggleTrading", "",

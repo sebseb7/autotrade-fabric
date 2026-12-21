@@ -182,7 +182,12 @@ final class TradeFormatHelper {
 		}
 		String profession = null;
 		if (entity instanceof Villager villager) {
+			//? if mc1206 {
+			/*profession = net.minecraft.core.registries.BuiltInRegistries.VILLAGER_PROFESSION
+					.getKey(villager.getVillagerData().getProfession()).toString();
+			*///?} else {
 			profession = villager.getVillagerData().profession().getRegisteredName();
+			//?}
 		}
 		if (name != null && profession != null) {
 			return Component.translatable("autotrade.message.villager_named_profession", name, profession);

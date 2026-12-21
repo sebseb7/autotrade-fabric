@@ -29,28 +29,48 @@ public class Configs implements IConfigHandler {
 		private static final String GENERIC_KEY = Reference.MOD_ID + ".config.generic";
 
 		private static ConfigBoolean i18n(ConfigBoolean config) {
+			//? if mc1206 {
+			/*return config;
+			*///?} else {
 			return config.apply(GENERIC_KEY)
 					.translatedName(GENERIC_KEY + ".prettyName." + config.getName());
+			//?}
 		}
 
 		private static ConfigInteger i18n(ConfigInteger config) {
+			//? if mc1206 {
+			/*return config;
+			*///?} else {
 			return config.apply(GENERIC_KEY)
 					.translatedName(GENERIC_KEY + ".prettyName." + config.getName());
+			//?}
 		}
 
 		private static ConfigString i18n(ConfigString config) {
+			//? if mc1206 {
+			/*return config;
+			*///?} else {
 			return config.apply(GENERIC_KEY)
 					.translatedName(GENERIC_KEY + ".prettyName." + config.getName());
+			//?}
 		}
 
 		private static ConfigDouble i18n(ConfigDouble config) {
+			//? if mc1206 {
+			/*return config;
+			*///?} else {
 			return config.apply(GENERIC_KEY)
 					.translatedName(GENERIC_KEY + ".prettyName." + config.getName());
+			//?}
 		}
 
 		private static ConfigStringList i18n(ConfigStringList config) {
+			//? if mc1206 {
+			/*return config;
+			*///?} else {
 			return config.apply(GENERIC_KEY)
 					.translatedName(GENERIC_KEY + ".prettyName." + config.getName());
+			//?}
 		}
 
 		public static final ConfigBoolean ENABLED = i18n(new ConfigBoolean("enabled", false,
